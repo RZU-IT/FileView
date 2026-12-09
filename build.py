@@ -7,9 +7,9 @@ OUTPUT = ROOT / "dist"
 RESOURCES = ROOT / 'script/images'
 ICON = RESOURCES if RESOURCES.is_file() else RESOURCES / "app_icon.ico"
 command = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--onefile",
-           "--noconsole", "--noupx", "--name", 'RZU_FileView',
+           "--noconsole", "--noupx", "--name", 'FileView',
            "--icon", str(ICON), "--add-data", str(RESOURCES) + ";" + 'images',
            "--distpath", str(OUTPUT), "--workpath", str(ROOT / "build"),
            "--specpath", str(ROOT / "build"), *['--collect-all', 'customtkinter'], str(ROOT / 'script/py/fileview.py')]
 subprocess.run(command, cwd=ROOT, check=True)
-print(OUTPUT / ('RZU_FileView' + ".exe"))
+print(OUTPUT / ('FileView' + ".exe"))
